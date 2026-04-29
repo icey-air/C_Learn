@@ -1,61 +1,72 @@
 #include"C_OOP_bird.h"
 
-
-
-
-void SetBirdName(ClassBird *Bird,  char *Name){
-    if(Bird==NULL){
+void SetBirdName(ClassBird *Bird, const char *name)
+{
+    if(Bird == NULL)
+    {
         return;
     }
-    Bird->Name=Name;
+    Bird->m_name = name;
 };
 
-void SetBirdAddr(ClassBird *Bird, char *Addr){
-    if(Bird==NULL){
+void SetBirdAddr(ClassBird *Bird, const char *addr)
+{
+    if(Bird == NULL)
+    {
         return;
     }
-    Bird->Addr=Addr;
+    Bird->m_addr = addr;
 };
 
-void SetBirdColor(ClassBird *Bird,BirdColor Color){
-    if(Color == RED || Color == GREEN){
-        Bird->Color = Color;
+void SetBirdColor(ClassBird *Bird,BirdColor color)
+{
+    if(color==RED || color==GREEN)
+    {
+        Bird->m_color = color;
     }
-    else{
-        Bird->Color = INVALID_COLOR;
+    else
+    {
+        Bird->m_color = INVALID_COLOR;
     }
 };
 
-void SetBirdWeight(ClassBird *Bird,int Weight){
-    if(Bird==NULL){
+void SetBirdWeight(ClassBird *Bird,int weight)
+{
+    if(Bird == NULL)
+    {
         return; 
     }
-    Bird->Weight=Weight;
+    Bird->m_weight = weight;
 };
 
-char * GetBirdName(ClassBird *Bird){
-    if(Bird==NULL){
+const char * GetBirdName(ClassBird *Bird)
+{
+    if(Bird == NULL)
+    {
         return NULL;
     }
-    return Bird->Name;
+    return Bird->m_name;
 };
 
-BirdColor GetBirdColor(ClassBird*Bird){
-    if(Bird==NULL){
+BirdColor GetBirdColor(ClassBird*Bird)
+{
+    if(Bird == NULL)
+    {
         return NULL;
     }
-    return Bird->Color;
+    return Bird->m_color;
 };
 
-void BirdInit(ClassBird *Bird){
+void BirdInit(ClassBird *Bird)
+{
     
-    Bird->SetName=SetBirdName;
-    Bird->SetAddr=SetBirdAddr;
-    Bird->SetColor=SetBirdColor;
-    Bird->SetWeight=SetBirdWeight;
+    Bird->SetName = SetBirdName;
+    Bird->SetAddr = SetBirdAddr;
+    Bird->SetColor = SetBirdColor;
+    Bird->SetWeight = SetBirdWeight;
 
-    Bird->GetName=GetBirdName;
-    Bird->GetColor=GetBirdColor;
+    Bird->GetName = GetBirdName;
+    Bird->GetColor = GetBirdColor;
 
     Bird->SetName(Bird,"Bird");
     Bird->SetAddr(Bird,"China");
